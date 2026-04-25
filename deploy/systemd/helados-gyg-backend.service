@@ -1,0 +1,16 @@
+[Unit]
+Description=Helados G&G API (FastAPI / uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/helados-gyg/backend
+Environment=PATH=/var/www/helados-gyg/backend/venv/bin:/usr/bin:/bin
+ExecStart=/var/www/helados-gyg/backend/venv/bin/uvicorn server:app --host 127.0.0.1 --port 8006
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

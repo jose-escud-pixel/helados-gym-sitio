@@ -1,0 +1,78 @@
+Helados G&G — sitio con login, API y despliegue en /helados-gyg
+
+═══════════════════════════════════════════════════════════════════
+Rutas en el servidor (según tu Apache)
+═══════════════════════════════════════════════════════════════════
+  URL pública:     https://www.aranduinformatica.net/helados-gyg
+  Código en disco: /var/www/helados-gyg
+  Build React:     /var/www/helados-gyg/frontend/build
+  API (uvicorn):   puerto 8006 → Apache reenvía /helados-gyg/api → http://127.0.0.1:8006/api
+
+Apache: archivo listo para reemplazar (revisá SSL y rutas):
+  deploy/000-default-le-ssl.conf.COMPLETO
+  Copiar a: /etc/apache2/sites-available/000-default-le-ssl.conf
+  Luego:   sudo a2enmod ssl rewrite proxy proxy_http headers
+           sudo apache2ctl configtest && sudo systemctl reload apache2
+
+Cambio respecto a tu conf anterior: en el <Directory> de ARANDU&JAR se agregó:
+  RewriteCond %{REQUEST_URI} !^/helados-gyg
+para que las rutas del helado no caigan en el index.html del sitio principal.
+
+═══════════════════════════════════════════════════════════════════
+Backend (venv + .env)
+═══════════════════════════════════════════════════════════════════
+  cd /var/www/helados-gyg/backend
+  python3 -m venv venv
+  source venv/bin/activate
+  pip install --upgrade pip
+  pip install -r requirements.txt
+  cp .env.example .env
+  nano .env
+
+  Obligatorio en producción:
+    SECRET_KEY   (cadena larga y aleatoria; firma JWT)
+    CORS_ORIGINS debe incluir https://www.aranduinformatica.net
+
+  Admin por defecto (solo se crea si no existe ese email):
+    ADMIN_EMAIL=jose@aranduinformatica.net
+    ADMIN_PASSWORD=12345678
+
+  Base SQLite (por defecto): backend/data/helados_gyg.sqlite
+  Asegurá permisos de escritura para el usuario que corre uvicorn (ej. www-data):
+    sudo mkdir -p /var/www/helados-gyg/backend/data
+    sudo chown -R www-data:www-data /var/www/helados-gyg/backend/data
+
+  Arranque manual:
+    source venv/bin/activate
+    uvicorn server:app --host 127.0.0.1 --port 8006
+
+  Systemd de ejemplo: deploy/systemd/helados-gyg-uvicorn.service.example
+
+═══════════════════════════════════════════════════════════════════
+Frontend (build de producción)
+═══════════════════════════════════════════════════════════════════
+  El archivo frontend/.env.production ya define:
+    PUBLIC_URL=/helados-gyg
+    REACT_APP_API_BASE=/helados-gyg/api
+
+  cd /var/www/helados-gyg/frontend
+  npm install
+  npm run build
+
+Desarrollo local:
+  frontend/.env.development → React en http://localhost:3000 y API en http://127.0.0.1:8006/api
+
+═══════════════════════════════════════════════════════════════════
+Permisos (usuarios no admin)
+═══════════════════════════════════════════════════════════════════
+  Módulos:  usuarios | sitio
+  Acciones: view | edit | delete
+
+  Solo un administrador (is_admin) puede marcar otras cuentas como admin.
+  El panel "Usuarios" en la web requiere al menos usuarios.view.
+
+═══════════════════════════════════════════════════════════════════
+Login
+═══════════════════════════════════════════════════════════════════
+  Toda la app (landing incluida) exige sesión: sin token se redirige a /login
+  (respetando PUBLIC_URL, ej. /helados-gyg/login).

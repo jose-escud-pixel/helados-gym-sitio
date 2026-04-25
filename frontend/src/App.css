@@ -1,0 +1,33 @@
+.App {
+  min-height: 100vh;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(244, 236, 216), rgb(201, 162, 39));
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.form-input:focus {
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.22);
+}
+
+.section-divider {
+  width: 72px;
+  height: 4px;
+  background: linear-gradient(90deg, rgb(244, 236, 216), rgb(201, 162, 39));
+  border-radius: 2px;
+}

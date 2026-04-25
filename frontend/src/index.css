@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: rgb(var(--g-panel));
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Outfit", sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Marca G&G (alineado al esquema del sistema interno: azul #2b4c6b + crema #f4ecd8) */
+    --g-navy: 43 76 107;
+    --g-navy-light: 61 106 148;
+    --g-navy-dark: 30 52 73;
+    --g-cream: 244 236 216;
+    --g-cream-muted: 229 220 196;
+    --g-panel: 18 28 40;
+    --g-panel-light: 26 38 54;
+    --g-accent: 201 162 39;
+    --g-accent-soft: 232 180 184;
+
+    --background: 220 28% 11%;
+    --foreground: 40 30% 97%;
+    --card: 218 32% 14%;
+    --card-foreground: 40 30% 97%;
+    --popover: 220 28% 11%;
+    --popover-foreground: 40 30% 97%;
+    --primary: 210 40% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 45% 88%;
+    --secondary-foreground: 215 35% 18%;
+    --muted: 218 22% 22%;
+    --muted-foreground: 215 18% 72%;
+    --accent: 43 62% 52%;
+    --accent-foreground: 220 40% 12%;
+    --destructive: 0 63% 42%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 218 22% 24%;
+    --input: 218 22% 24%;
+    --ring: 210 40% 55%;
+    --radius: 0.55rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(
+      120deg,
+      rgb(var(--g-cream)) 0%,
+      rgb(var(--g-accent)) 45%,
+      rgb(var(--g-accent-soft)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-navy {
+    background: linear-gradient(
+      120deg,
+      rgb(var(--g-navy-light)) 0%,
+      rgb(var(--g-cream-muted)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-nav {
+    backdrop-filter: blur(14px);
+    background: rgba(18, 28, 40, 0.82);
+    border-bottom: 1px solid rgba(244, 236, 216, 0.08);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .card-hover {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 48px -18px rgba(43, 76, 107, 0.45);
+    border-color: rgba(244, 236, 216, 0.12);
+  }
+
+  @media (hover: none) {
+    .card-hover:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  .hero-glow {
+    background-image: radial-gradient(
+        circle at 18% 20%,
+        rgba(201, 162, 39, 0.12) 0%,
+        transparent 42%
+      ),
+      radial-gradient(circle at 82% 10%, rgba(232, 180, 184, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(43, 76, 107, 0.35) 0%, transparent 55%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--g-panel));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--g-navy));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--g-navy-light));
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px) + 0.5rem);
+  right: max(1rem, env(safe-area-inset-right, 0px) + 0.5rem);
+  z-index: 100;
+  background: #25d366;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 22px rgba(37, 211, 102, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+}

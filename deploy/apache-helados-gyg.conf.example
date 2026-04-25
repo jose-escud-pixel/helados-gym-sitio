@@ -1,0 +1,46 @@
+# Ejemplo para Apache 2.4 en Ubuntu.
+# Copiá a sites-available, ajustá rutas y ServerName, y habilitá módulos si hace falta:
+#   sudo a2enmod rewrite headers proxy proxy_http
+#   sudo a2ensite helados-gyg
+#   sudo systemctl reload apache2
+#
+# Hay dos modos comentados: (A) solo archivos estáticos del build de React
+#    (B) Apache sirve estáticos y /api va a uvicorn en 127.0.0.1:8006
+# Descomentá solo el bloque que uses.
+
+# ─── A) Solo SPA estática (recomendado si no necesitás /api en Python) ─────
+# <VirtualHost *:80>
+#     ServerName helados-gyg.tudominio.com
+#     DocumentRoot /var/www/helados-gyg-sitio/frontend/build
+#
+#     <Directory /var/www/helados-gyg-sitio/frontend/build>
+#         Options -Indexes +FollowSymLinks
+#         AllowOverride None
+#         Require all granted
+#         # React Router (BrowserRouter): rutas como /contacto deben servir index.html
+#         FallbackResource /index.html
+#     </Directory>
+#
+#     ErrorLog ${APACHE_LOG_DIR}/helados-gyg-error.log
+#     CustomLog ${APACHE_LOG_DIR}/helados-gyg-access.log combined
+# </VirtualHost>
+
+# ─── B) Estáticos + proxy /api a uvicorn (venv + pip install -r requirements) ─
+# <VirtualHost *:80>
+#     ServerName helados-gyg.tudominio.com
+#     DocumentRoot /var/www/helados-gyg-sitio/frontend/build
+#
+#     <Directory /var/www/helados-gyg-sitio/frontend/build>
+#         Options -Indexes +FollowSymLinks
+#         AllowOverride None
+#         Require all granted
+#         FallbackResource /index.html
+#     </Directory>
+#
+#     ProxyPreserveHost On
+#     ProxyPass /api http://127.0.0.1:8006/api
+#     ProxyPassReverse /api http://127.0.0.1:8006/api
+#
+#     ErrorLog ${APACHE_LOG_DIR}/helados-gyg-error.log
+#     CustomLog ${APACHE_LOG_DIR}/helados-gyg-access.log combined
+# </VirtualHost>
